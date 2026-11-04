@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="C:\Users\basto\Downloads\original-80501d54f68feb844ee26ae60aca1bd0.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a10">
+
+    <title>Tic Tac Toe | Play</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app">
+
+        <header class="topbar">
+            <a href="#" class="brand" aria-label="Tic Tac Toe home">
+                <span class="brand-icon">✕</span>
+                <span>TIC<span class="brand-accent">TAC</span>TOE</span>
+            </a>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span class="online-label">READY TO PLAY</span>
+
+                <button class="sound-button" id="soundToggle"
+                        aria-label="Mute sound" title="Toggle sound">
+                    <span id="soundIcon">♫</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="game-section">
+
+            <div class="intro">
+                <div class="eyebrow">
+                    <span></span>
+                    THE CLASSIC GAME, REIMAGINED
+                </div>
+
+                <h1>Make your <span>move.</span></h1>
+
+                <p>Three in a row. One winner. Endless rematches.</p>
+            </div>
+
+            <div class="game-layout">
+
+                <!-- GAME PANEL -->
+                <section class="game-panel">
+
+                    <div class="game-toolbar">
+
+                        <div class="mode-switch">
+                            <button class="mode-button active"
+                                    data-mode="computer">
+                                VS COMPUTER
+                            </button>
+
+                            <button class="mode-button"
+                                    data-mode="friend">
+                                VS FRIEND
+                            </button>
+                        </div>
+
+                        <div class="difficulty-wrap" id="difficultyWrap">
+                            <label for="difficulty">DIFFICULTY</label>
+
+                            <select id="difficulty">
+                                <option value="easy">Easy</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="impossible">Impossible</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- SCOREBOARD -->
+                    <div class="scoreboard">
+
+                        <div class="score-card active-player" id="xCard">
+                            <div class="player-symbol symbol-x">×</div>
+                            <div class="player-info">
+                                <span class="player-name" id="xName">YOU</span>
+                                <span class="player-label">PLAYER X</span>
+                            </div>
+                            <strong class="score" id="xScore">0</strong>
+                        </div>
+
+                        <div class="score-divider">
+                            <span>VS</span>
+                        </div>
+
+                        <div class="score-card" id="oCard">
+                            <div class="player-symbol symbol-o">○</div>
+                            <div class="player-info">
+                                <span class="player-name" id="oName">CPU</span>
+                                <span class="player-label">PLAYER O</span>
+                            </div>
+                            <strong class="score" id="oScore">0</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- TURN STATUS -->
+                    <div class="turn-status" id="turnStatus" aria-live="polite">
+                        <span class="turn-indicator"></span>
+                        <span id="turnText">YOUR TURN</span>
+                    </div>
+
+                    <!-- GAME BOARD -->
+                    <div class="board-container">
+                        <div class="board" id="board"
+                             role="group" aria-label="Tic Tac Toe board">
+
+                            <button class="cell" data-index="0"
+                                    aria-label="Top left, empty"></button>
+                            <button class="cell" data-index="1"
+                                    aria-label="Top middle, empty"></button>
+                            <button class="cell" data-index="2"
+                                    aria-label="Top right, empty"></button>
+
+                            <button class="cell" data-index="3"
+                                    aria-label="Middle left, empty"></button>
+                            <button class="cell" data-index="4"
+                                    aria-label="Center, empty"></button>
+                            <button class="cell" data-index="5"
+                                    aria-label="Middle right, empty"></button>
+
+                            <button class="cell" data-index="6"
+                                    aria-label="Bottom left, empty"></button>
+                            <button class="cell" data-index="7"
+                                    aria-label="Bottom middle, empty"></button>
+                            <button class="cell" data-index="8"
+                                    aria-label="Bottom right, empty"></button>
+
+                        </div>
+
+                        <div class="win-overlay" id="winOverlay">
+                            <div class="result-icon" id="resultIcon">🏆</div>
+                            <h2 id="resultTitle">YOU WIN!</h2>
+                            <p id="resultMessage">Great game.</p>
+                            <button class="play-again-button" id="overlayPlayAgain">
+                                PLAY AGAIN <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLS -->
+                    <div class="game-controls">
+                        <button class="restart-button" id="restartButton">
+                            <span>↻</span> RESTART ROUND
+                        </button>
+
+                        <button class="reset-button" id="resetButton">
+                            RESET SCORES
+                        </button>
+                    </div>
+
+                    <div class="keyboard-hint">
+                        <span>TIP</span>
+                        Choose any empty square to make your move.
+                    </div>
+
+                </section>
+
+                <!-- SIDE PANEL -->
+                <aside class="side-panel">
+
+                    <div class="side-card how-to-card">
+                        <div class="side-card-heading">
+                            <span class="heading-icon">✦</span>
+                            <h2>HOW TO PLAY</h2>
+                        </div>
+
+                        <p>Get three of your symbols in a row to win.</p>
+
+                        <div class="winning-examples">
+                            <div class="example example-win">
+                                <span class="mini-x">×</span>
+                                <span class="mini-x">×</span>
+                                <span class="mini-x">×</span>
+                            </div>
+
+                            <div class="example">
+                                <span class="mini-o">○</span>
+                                <span class="mini-o">○</span>
+                                <span class="mini-o">○</span>
+                            </div>
+                        </div>
+
+                        <div class="rule-list">
+                            <div>
+                                <span class="rule-number">01</span>
+                                <span>Take turns placing X and O.</span>
+                            </div>
+
+                            <div>
+                                <span class="rule-number">02</span>
+                                <span>Match three horizontally, vertically, or diagonally.</span>
+                            </div>
+
+                            <div>
+                                <span class="rule-number">03</span>
+                                <span>Fill the board without a winner? It's a draw.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="side-card stats-card">
+                        <div class="side-card-heading">
+                            <span class="heading-icon">◈</span>
+                            <h2>SESSION STATS</h2>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Rounds played</span>
+                            <strong id="roundsPlayed">0</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Total wins</span>
+                            <strong id="totalWins">0</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Draws</span>
+                            <strong id="totalDraws">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="side-quote">
+                        <span>“</span>
+                        Every champion was once a beginner.
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <footer class="footer">
+                <span>BUILT TO PLAY.</span>
+                <span>© 2026 TIC TAC TOE | Suman Bastola</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
