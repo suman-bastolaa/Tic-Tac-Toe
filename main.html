@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Rubik's Cube Trainer</title>
+  <link rel="icon" type="image/png" href="C:\Users\basto\OneDrive\Desktop\biography\cube\cube.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+
+  <section class="game">
+    <header class="topbar">
+      <h1>🧊 Cube Solver</h1>
+      <div class="timer-box">
+        <div id="timer">0:00.00</div>
+        <div id="status">Hit Scramble, then solve it. The timer starts on your first move.</div>
+      </div>
+    </header>
+
+    <div id="viewport"><div id="cube"></div></div>
+
+    <div class="controls">
+      <button id="scrambleBtn">🔀 Scramble</button>
+      <button id="resetBtn">♻️ Reset</button>
+      <button id="viewBtn">🎥 Reset view</button>
+    </div>
+    <p class="hint"><b>Drag the background</b> to rotate the whole cube. <b>Drag a colored square</b> to turn that layer.</p>
+  </section>
+
+  <aside class="learn">
+    <h2>📚 Learn to solve it</h2>
+    <p class="muted">Beginner layer-by-layer method. Click any move chip to watch it happen on the cube. The face currently pointing at you counts as "F". Hold the cube like it starts: <b>yellow on top, white on the bottom</b>.</p>
+
+    <details open>
+      <summary>0. Notation (the secret language)</summary>
+      <p>Each letter is a face: <b>U</b>p, <b>D</b>own, <b>F</b>ront, <b>B</b>ack, <b>L</b>eft, <b>R</b>ight. A letter alone means a quarter turn <b>clockwise</b> while looking straight at that face. <b>'</b> means counter-clockwise and <b>2</b> means a half turn.</p>
+      <p>Try it: <button class="alg" data-alg="R">R</button> <button class="alg" data-alg="R'">R'</button> <button class="alg" data-alg="U2">U2</button></p>
+      <p>The 6 center squares never move relative to each other. They decide what color each side will be.</p>
+    </details>
+
+    <details>
+      <summary>1. White cross (bottom)</summary>
+      <p>Goal: a white plus sign on the bottom face, where every white edge's other color matches the center of the side it touches.</p>
+      <ul>
+        <li>White on the top face? Turn <b>U</b> until its side color sits above the matching center, then turn that face twice, e.g. <button class="alg" data-alg="F2">F2</button></li>
+        <li>Edge stuck in the middle layer or in the wrong bottom spot? Twist it up to the top layer with a turn of its face, then try again.</li>
+        <li>Don't wreck the pieces you already placed. This step is mostly intuition, so play around a bit.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>2. White corners (finish the bottom layer)</summary>
+      <p>A corner belongs in the slot between the two centers that match its two non-white colors. Put the white corner in the top layer, directly above its slot, with the slot at the <b>front-right</b> (rotate the cube view to get it there). Then repeat this until the corner drops into place with white facing down (1, 3 or 5 times):</p>
+      <p><button class="alg" data-alg="R U R' U'">R U R' U'</button></p>
+      <p>The bottom layer will look wrecked mid-way. That's normal, so keep going until the corner is home. A white corner stuck in the bottom in the wrong spot? Do the move once to pop it out, then retry.</p>
+    </details>
+
+    <details>
+      <summary>3. Middle layer edges</summary>
+      <p>Find a top-layer edge with <b>no yellow</b>. Turn <b>U</b> until its front color matches the front center. Then look at its top color. If it matches the <b>right</b> center, go right:</p>
+      <p><button class="alg" data-alg="U R U' R' U' F' U F">U R U' R' U' F' U F</button></p>
+      <p>If it matches the <b>left</b> center, go left:</p>
+      <p><button class="alg" data-alg="U' L' U L U F U' F'">U' L' U L U F U' F'</button></p>
+      <p>Edge stuck in the middle layer the wrong way? Do either move to kick it out, then redo it properly.</p>
+    </details>
+
+    <details>
+      <summary>4. Yellow cross (top)</summary>
+      <p>Look at the yellow on top: dot, L-shape, line, or cross. A cross means you can skip ahead. Otherwise use the same move every time:</p>
+      <p><button class="alg" data-alg="F R U R' U' F'">F R U R' U' F'</button></p>
+      <ul>
+        <li><b>Dot:</b> do it once, and you get an L-shape.</li>
+        <li><b>L-shape:</b> hold it so the L points to the <b>back and left</b>, do it, and you get a line.</li>
+        <li><b>Line:</b> hold it <b>horizontal</b>, do it, and you get the cross.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>5. Position the yellow edges</summary>
+      <p>Turn <b>U</b> until as many top edges as possible match their side centers. Hold the cube so a matching edge is at the back, then do this. Repeat until all four match. If none match, do it once from any side and recheck.</p>
+      <p><button class="alg" data-alg="R U R' U R U2 R' U">R U R' U R U2 R' U</button></p>
+    </details>
+
+    <details>
+      <summary>6. Position the yellow corners</summary>
+      <p>Ignore which way the colors face. Find a corner that is in the right <i>spot</i>, meaning it sits between the three centers its colors belong to. Hold it at the <b>front-right-top</b> and do the move below. Repeat until all four corners are in the right spots. If none are right, do it once from anywhere and recheck.</p>
+      <p><button class="alg" data-alg="U R U' L' U R' U' L">U R U' L' U R' U' L</button></p>
+    </details>
+
+    <details>
+      <summary>7. Final twist (the scary one)</summary>
+      <p>Hold the cube with an unsolved corner at <b>front-right-top</b>. Repeat the move below until its yellow sticker faces up (2 or 4 times). Then turn only <b>U</b> to bring the next unsolved corner there and repeat. The cube will look completely destroyed in between. Trust the process, and after the last corner everything snaps into place.</p>
+      <p><button class="alg" data-alg="R' D' R D">R' D' R D</button></p>
+      <p>Do <b>not</b> turn the whole cube during this step, only <b>U</b>.</p>
+    </details>
+  </aside>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
